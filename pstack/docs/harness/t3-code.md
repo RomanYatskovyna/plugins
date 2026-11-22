@@ -72,7 +72,7 @@ With `autoResumeLimitedThreads` on, T3 resumes a limited child on the same model
 | Open a todolist | Your provider's todo tool, such as `TodoWrite` in Claude or `update_plan` in Codex. Without one, keep the list in your reply and update it at each phase. |
 | Ask a structured question | `AskUserQuestion` in Claude, or `request_user_input` in Codex. Without one, ask in plain text. |
 | Show text the user must read before your turn ends | `send_to_user`. |
-| Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. Most pstack skills set `disable-model-invocation`, so the `Skill` tool refuses them. |
+| Run another pstack skill (`/name` or "the **name** skill") | The `Skill` tool. If the session does not list it, `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. |
 | A login, token, or key only the user has | `request_secret`. Never take a secret in chat. |
 | Wait on a background command you started | `t3_background_wait` with its task id. |
 | Wait on a PR's checks, reviews, or merge | See PRs. |
