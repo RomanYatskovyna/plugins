@@ -4,6 +4,7 @@ description: >-
   Use when building a custom UI (page, dashboard, buttons) that should wake a
   T3 Code agent over a webhook scheduled task, when the webhook needs a signing
   secret, or when exposing that UI on Tailscale.
+disable-model-invocation: true
 ---
 # How to make a bot UI
 
