@@ -93,7 +93,7 @@ The contract above drives one task to one finish condition. Some nights hold mor
 
 ## Run many projects in parallel
 
-A T3 thread gives one coordinator agent a persistent home. The coordinator doesn't write code. It directs subagents through `delegate_task`, each in its own worktree, and an hourly `schedule_task` tick keeps it auditing while you are away. The machine has to stay on, or the subagents run on a linked machine that does. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks.
+A T3 thread gives one coordinator agent a persistent home. The coordinator doesn't write code. It directs subagents through `delegate_task`, each in its own worktree, and an hourly `schedule_task` tick keeps it auditing while you are away. The machine has to stay on, or the subagents run on a linked machine that does. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the brief's bar, decide reversible calls instead of asking you, and open PRs ready for review.
 
 A few habits help:
 

@@ -25,7 +25,7 @@ Your provider's native subagent tool (Claude `Agent`, Codex `spawn_agent`) also 
 
 ### Agent personas
 
-`delegate_task` has no agent type. pstack ships two personas as files in `<pstack>/agents/`. Open the brief with the persona line, then the task.
+`delegate_task` has no agent type. pstack ships two personas as files in `<pstack>/agents/`. Open the brief with the `worker.md` line from the **poteto-mode** skill, then the persona line, then the task.
 
 - `poteto-agent`: "Read `<pstack>/agents/poteto-agent.md` and follow it. The poteto-mode skill is at `<pstack>/skills/poteto-mode/SKILL.md`."
 - `comment-sicko`: "Read `<pstack>/agents/comment-sicko.md` and act as it."

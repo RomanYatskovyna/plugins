@@ -16,7 +16,7 @@ Call `orchestrator_capabilities`. Skip every provider whose `canRunChildTask` is
 
 ### 2. Load current state
 
-The default role-to-model mapping is the file shape shown in step 5 below. If `~/.pstack/models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how explorer` or `why investigators`, is from a retired role. Drop it. A value whose family no detected provider offers, such as a `gemini-*`, `grok-*`, or `cursor-*` slug copied from a Cursor setup, takes the role's step 5 default in a single-model role. In a panel list it becomes the list's step 5 entry at the same position, or `gpt-6.2-sol-high` when that position has none. Tell the user which values you replaced and which lines you dropped.
+The default role-to-model mapping is the file shape shown in step 5 below. If `~/.pstack/models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `architect runners`, `reflect tooling`, `reflect judgment, divergent, synthesizer`, or `why investigators`, is from a retired role. Drop it. A value whose family no detected provider offers, such as a `gemini-*`, `grok-*`, or `cursor-*` slug copied from a Cursor setup, takes the role's step 5 default in a single-model role. In a panel list it becomes the list's step 5 entry at the same position, or `gpt-6.2-sol-high` when that position has none. Tell the user which values you replaced and which lines you dropped.
 
 ### 3. Budget, map, and confirm
 
@@ -29,7 +29,7 @@ The default role-to-model mapping is the file shape shown in step 5 below. If `~
 
 **(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones the T3 doc defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `unlimited` raises it one step, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. A target at either end of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. Effort values above `max`, such as `ultrathink` or `ultra`, are never a target. If the result is not a detected slug, use the same model's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `unlimited` turns `claude-opus-5-5-xhigh` into `claude-opus-5-5-max` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-xhigh-fast`, and it keeps `claude-fable-5-2-max`. `small` turns the first two into `claude-opus-5-5-medium` and `claude-opus-5-5-low-fast`. Write a fast slug only for a model with a fast option.
 
-**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped or replaced. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model) as the options. Prefer a structured question over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. A panel stays diverse only when its entries come from different families, so keep at least one non-Anthropic entry when a provider offers one. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped or replaced. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model) as the options. Prefer a structured question over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. A panel stays diverse only when its entries come from different families, so keep at least one non-Anthropic entry when a provider offers one. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
@@ -50,12 +50,9 @@ perf-issue: claude-opus-5-5-xhigh
 hill-climb: claude-opus-5-5-xhigh
 judgment and prose: claude-opus-5-5-xhigh
 hardest tasks: claude-fable-5-2-max
-reflect tooling: claude-opus-5-5-high-fast
-reflect judgment, divergent, synthesizer: claude-opus-5-5-xhigh
 arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gpt-6.2-sol-high
 arena cross-judge pool: claude-fable-5-2-high, claude-opus-5-5-high-fast, gpt-6.2-sol-high
 swarm workers: claude-opus-5-5-high-fast
-architect runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gpt-6.2-sol-high
 interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gpt-6.2-sol-high
 ```
 
